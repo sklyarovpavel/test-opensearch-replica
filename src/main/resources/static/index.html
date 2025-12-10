@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSearch Demo UI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>OpenSearch Demo UI</h1>
+  <p>Создание и поиск документов в индексе <code>items</code></p>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Создать документ</h2>
+    <form id="create-form">
+      <div class="field">
+        <label for="title">Заголовок</label>
+        <input type="text" id="title" name="title" placeholder="Введите заголовок" required>
+      </div>
+      <div class="field">
+        <label for="content">Содержимое</label>
+        <textarea id="content" name="content" rows="4" placeholder="Введите содержимое" required></textarea>
+      </div>
+      <button type="submit">Создать</button>
+      <span id="create-status" class="status"></span>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Поиск</h2>
+    <form id="search-form">
+      <div class="field">
+        <label for="query">Запрос</label>
+        <input type="text" id="query" name="query" placeholder="Например: Пример" required>
+      </div>
+      <button type="submit">Искать</button>
+      <span id="search-status" class="status"></span>
+    </form>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>Массовая загрузка</h2>
+    <form id="bulk-form">
+      <div class="field">
+        <label for="bulk-count">Количество документов</label>
+        <input type="text" id="bulk-count" name="bulk-count" value="100" required>
+      </div>
+      <button type="submit">Сгенерировать и добавить</button>
+      <span id="bulk-status" class="status"></span>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <small>Кластер: <a href="http://localhost:9200" target="_blank" rel="noopener">OpenSearch</a> •
+    Панель: <a href="http://localhost:5601" target="_blank" rel="noopener">Dashboards</a> •
+    API: <code>/api/items</code></small>
+  </footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
+
+

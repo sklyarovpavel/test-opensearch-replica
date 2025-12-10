@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+opensearch:
+  host: ${OPENSEARCH_HOST:opensearch-node1}
+  port: ${OPENSEARCH_PORT:9200}
+  hosts: ${OPENSEARCH_HOSTS:}
+
+app:
+  index:
+    name: ${APP_INDEX_NAME:items}
+    shards: ${APP_INDEX_SHARDS:1}
+    replicas: ${APP_INDEX_REPLICAS:1}
+
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+
